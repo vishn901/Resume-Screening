@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Resume - AI Resume Analyzer</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #e3f2fd, #f8f9fa);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width: 550px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h1{
+            margin-bottom: 30px;
+            color: #222;
+            font-size: 36px;
+        }
+
+        .file-label{
+            display:block;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="file"]{
+            margin: 20px 0;
+            font-size: 16px;
+        }
+
+        button{
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover{
+            background: #0056b3;
+        }
+
+        .note{
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Upload Resume</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label class="file-label">Choose your resume file</label>
+            {{ form.resume_file }}
+
+            <br>
+
+            <button type="submit">Analyze Resume</button>
+        </form>
+
+        <p class="note">Upload your PDF resume to get ATS score and AI analysis.</p>
+    </div>
+
+</body>
+</html>
